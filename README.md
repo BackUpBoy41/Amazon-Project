@@ -12,6 +12,8 @@ Le projet est basé sur le tutoriel de 22 heures **JavaScript Tutorial Full Cour
 
 La chaîne propose également des tutoriels consacrés à React dans d'autres vidéos.
 
+l'évolution du projet peut-être trackés à travers l'évolution progressive du README à chaque commit. 
+
 ---
 
 ## Préambule — Connaissances préalables au projet Amazon
@@ -74,9 +76,41 @@ Avant de commencer la partie du tutoriel consacrée au projet Amazon, les notion
 - Utilisation de `innerHTML` pour insérer le HTML généré dans la page.
 - Ajout de la classe `js-products-grid` dans le fichier HTML.
 
+### Troisième commit — Séparation des données et préparation du panier
+
+**Modifications apportées** :
+
+Création du fichier data/products.js pour stocker les données des produits indépendamment du code d'affichage.
+
+Remplacement du tableau initial de trois produits par un catalogue plus complet.
+
+Ajout de nouvelles propriétés aux objets products :
+
+id : identifiant unique de chaque produit.
+
+keywords : tableau de mots-clés associés au produit.
+
+type : catégorie spécifique de certains produits.
+
+sizeChartLink : chemin vers le guide des tailles pour certains vêtements.
+
+Création du fichier data/cart.js pour gérer les données du panier.
+
+Initialisation d'un tableau vide cart destiné à contenir les produits ajoutés au panier.
+
+Ajout des fichiers data/cart.js et data/products.js dans le HTML à l'aide de balises <script>.
+
+Chargement des fichiers de données avant scripts/amazon.js afin de rendre leurs variables accessibles au script principal.
+
+Ajout de la classe js-add-to-cart aux boutons « Add to Cart » pour permettre leur sélection en JavaScript.
+
+Ajout de l'attribut personnalisé data-product-id="${product.id}" aux boutons pour associer chaque bouton à l'identifiant du produit correspondant.
+
+Introduction des attributs HTML data-* pour stocker des informations exploitables ultérieurement en JavaScript.
+
 **Évolution du projet :**
 
-Les données des produits sont désormais définies dans un tableau JavaScript et utilisées pour générer leurs éléments HTML.
+Les données des produits sont désormais séparées de la logique d'affichage et regroupées dans un fichier JavaScript dédié. Le catalogue a été enrichi avec de nouveaux produits récupérés depuis le tutoriels avec des identifiants uniques. Une première structure de panier a été créée, et les boutons « Add to Cart » sont désormais associés à leurs produits respectifs, préparant ainsi l'implémentation de l'ajout au panier.
 
 
 ## Source
