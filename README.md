@@ -108,10 +108,32 @@ Ajout de l'attribut personnalisé data-product-id="${product.id}" aux boutons po
 
 Introduction des attributs HTML data-* pour stocker des informations exploitables ultérieurement en JavaScript.
 
+### Quatrième commit — Modularisation du JavaScript et gestion des quantités du panier
+
+**Modifications apportées :**
+
+- Introduction des modules JavaScript ES6 avec `import` et `export`.
+- Exportation du tableau `products` depuis `data/products.js`.
+- Exportation du tableau `cart` depuis `data/cart.js`.
+- Création de la fonction `addToCart(productId, quantity)` dans `data/cart.js` :
+  - Recherche d'un produit déjà présent dans le panier.
+  - Augmentation de sa quantité si le produit existe déjà.
+  - Ajout d'un nouvel objet au panier dans le cas contraire.
+- Importation de `products`, `cart` et `addToCart()` dans `scripts/amazon.js`.
+- Utilisation de `type="module"` dans les balises `<script>` du fichier HTML pour activer les modules JavaScript.
+- Ajout d'une classe dynamique `js-quantity-selector-${product.id}` aux menus déroulants de sélection des quantités.
+- Utilisation de `document.querySelector()` pour récupérer le menu déroulant correspondant au produit sélectionné.
+- Utilisation de `.value` et `Number()` pour récupérer et convertir la quantité choisie en nombre.
+- Appel de `addToCart(productId, quantity)` lors du clic sur le bouton « Add to Cart ».
+- Création de la fonction `updateCartQuantity()` :
+  - Parcours du tableau `cart` avec `forEach()`.
+  - Addition des quantités des produits présents dans le panier.
+  - Mise à jour de l'affichage du nombre total d'articles avec `innerHTML`.
+- Ajout de la classe `js-cart-quantity` à l'élément HTML affichant le nombre d'articles du panier.
+
 **Évolution du projet :**
 
-Les données des produits sont désormais séparées de la logique d'affichage et regroupées dans un fichier JavaScript dédié. Le catalogue a été enrichi avec de nouveaux produits récupérés depuis le tutoriels avec des identifiants uniques. Une première structure de panier a été créée, et les boutons « Add to Cart » sont désormais associés à leurs produits respectifs, préparant ainsi l'implémentation de l'ajout au panier.
-
+Le projet adopte une architecture JavaScript modulaire, permettant de séparer les données des produits, la gestion du panier et la logique d'affichage. L'utilisateur peut désormais sélectionner une quantité pour chaque produit et l'ajouter au panier. Le nombre total d'articles est calculé et affiché dynamiquement dans l'en-tête du site.
 
 ## Source
 
