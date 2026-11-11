@@ -194,18 +194,26 @@ Introduction des attributs HTML data-* pour stocker des informations exploitable
   - Recherche de l'option correspondante dans `deliveryOptions`.
   - Calcul et affichage de la date de livraison propre à chaque produit.
 
----
+### Septième commit — Préparation du récapitulatif de paiement
 
-## Évolution du projet
+**Modifications apportées :**
 
-Le projet dispose désormais d'un catalogue de produits généré dynamiquement et d'un panier dont les données sont conservées grâce à `localStorage`.
+- Mise en place de la structure HTML du récapitulatif de paiement dans `checkout.html`.
+- Organisation du récapitulatif en plusieurs sections :
+  - **Items** : nombre total d'articles et montant des produits.
+  - **Shipping & handling** : frais de livraison.
+  - **Total before tax** : montant total avant taxes.
+  - **Estimated tax (10%)** : estimation des taxes.
+  - **Order total** : montant final de la commande.
+- Utilisation des classes CSS `payment-summary-row` et `payment-summary-money` pour organiser l'affichage des montants.
+- Ajout des classes `subtotal-row` et `total-row` pour distinguer les sous-totaux et le montant final.
+- Présence du bouton « Place your order » destiné à la validation de la commande.
 
-L'utilisateur peut ajouter des produits au panier, sélectionner leur quantité, modifier cette quantité depuis la page de commande et supprimer les articles qu'il ne souhaite plus conserver. Le nombre total d'articles est actualisé à la suite de ces opérations.
+**Évolution du projet :**
 
-La page de commande intègre également un système d'options de livraison générées dynamiquement. Chaque produit est associé à une option de livraison permettant de déterminer sa date de réception. Les dates sont calculées à l'aide de la bibliothèque `dayjs`, tandis que les frais de livraison sont affichés à partir des données définies dans `deliveryOptions.js`.
+La page de commande dispose désormais d'une structure dédiée au récapitulatif financier. Elle permet de présenter distinctement le coût des produits, les frais de livraison, les taxes et le montant total de la commande.
 
-Sur le plan technique, le projet mobilise désormais les modules JavaScript ES6, la manipulation dynamique du DOM, la gestion des événements, la persistance des données avec `localStorage`, les attributs HTML personnalisés `data-*`, les conditions ternaires et l'utilisation d'une bibliothèque externe.
-
+À ce stade, les montants sont encore inscrits directement dans le HTML. La prochaine étape consistera à les calculer dynamiquement à partir des données du panier et des options de livraison.
 
 
 ## Source
