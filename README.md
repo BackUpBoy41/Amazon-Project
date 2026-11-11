@@ -209,12 +209,24 @@ Introduction des attributs HTML data-* pour stocker des informations exploitable
 - Ajout des classes `subtotal-row` et `total-row` pour distinguer les sous-totaux et le montant final.
 - Présence du bouton « Place your order » destiné à la validation de la commande.
 
+### Huitième commit — Modularisation du checkout et introduction aux tests unitaires
+
+**Modifications apportées :**
+
+- Création du module checkoutHeader.js pour générer dynamiquement l'en-tête de la page de paiement.
+- Intégration du calcul de la quantité totale d'articles dans cet en-tête.
+- Réorganisation de checkout.js pour coordonner les fonctions de rendu des différentes sections.
+- Création d'un dossier tests/ pour accueillir les tests unitaires.
+- Création de moneyTest.js afin de vérifier le fonctionnement de formatCurrency() à l'aide d'assertions simples.   
+- Découverte de Jasmine et préparation de son intégration pour automatiser les tests.
+
 **Évolution du projet :**
 
-La page de commande dispose désormais d'une structure dédiée au récapitulatif financier. Elle permet de présenter distinctement le coût des produits, les frais de livraison, les taxes et le montant total de la commande.
+La page de commande bénéficie désormais d'une architecture plus modulaire, avec une séparation des fonctions responsables de l'en-tête, du récapitulatif des produits et du récapitulatif financier. L'en-tête est généré dynamiquement et affiche la quantité d'articles présents dans le panier.
 
-À ce stade, les montants sont encore inscrits directement dans le HTML. La prochaine étape consistera à les calculer dynamiquement à partir des données du panier et des options de livraison.
+Le projet intègre également ses premiers tests unitaires, permettant de vérifier le fonctionnement de certaines fonctions indépendamment de l'interface utilisateur. L'introduction de Jasmine constitue la prochaine étape vers une automatisation plus structurée des tests.
 
+Le récapitulatif financier conserve pour l'instant des montants statiques. La prochaine étape consistera à les calculer dynamiquement à partir des données du panier et des options de livraison.
 
 ## Source
 

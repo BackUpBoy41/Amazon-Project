@@ -5,9 +5,11 @@ import {hello} from " https://unpkg.com/supersimpledev@1.0.1/hello.esm.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {deliveryOptions, getDeliveryOption} from "../../data/deliveryOptions.js";
 import {renderPaymentSummary} from "./paymentSummary.js";
-
+import { updateCartQuantity } from "./checkoutHeader.js";
 
 export function renderOrderSummary(){
+
+  updateCartQuantity();
 
   let cartSummaryHTML = '';
 
@@ -158,12 +160,7 @@ export function renderOrderSummary(){
         renderPaymentSummary(); 
       });
     });
-
-  function updateCartQuantity() {
-    const cartQuantity = calculateCartQuantity();
-
-    document.querySelector('.js-return-to-home-link').innerHTML = cartQuantity;
-  }
+    updateCartQuantity();
 
   document.querySelectorAll('.js-delivery-option').forEach((element)=>{
     element.addEventListener('click', ()=>{
