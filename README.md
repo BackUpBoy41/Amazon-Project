@@ -131,9 +131,82 @@ Introduction des attributs HTML data-* pour stocker des informations exploitable
   - Mise à jour de l'affichage du nombre total d'articles avec `innerHTML`.
 - Ajout de la classe `js-cart-quantity` à l'élément HTML affichant le nombre d'articles du panier.
 
-**Évolution du projet :**
+### Cinquième commit — Génération dynamique du panier et sauvegarde des données
 
-Le projet adopte une architecture JavaScript modulaire, permettant de séparer les données des produits, la gestion du panier et la logique d'affichage. L'utilisateur peut désormais sélectionner une quantité pour chaque produit et l'ajouter au panier. Le nombre total d'articles est calculé et affiché dynamiquement dans l'en-tête du site.
+**Modifications apportées :**
+
+- Modification de `checkout.html` :
+  - Suppression du contenu HTML statique présentant les produits du panier.
+  - Préparation de la page pour générer dynamiquement le récapitulatif de commande.
+- Développement de `scripts/checkout.js` :
+  - Parcours des produits du panier avec `forEach()`.
+  - Recherche des informations complètes de chaque produit dans le tableau `products` à partir de son identifiant.
+  - Construction dynamique du HTML des articles à l'aide des *template literals*.
+  - Affichage des images, noms, prix et quantités des produits.
+  - Ajout de classes CSS dynamiques permettant d'identifier individuellement les éléments du panier.
+  - Ajout de la classe `js-delete-link` et de l'attribut `data-product-id` aux boutons « Delete » pour identifier le produit à supprimer.
+- Modification de `data/cart.js` :
+  - Initialisation du panier à partir des données enregistrées dans `localStorage`.
+  - Définition d'un panier initial lorsque aucune sauvegarde n'existe.
+  - Création de la fonction `saveToStorage()` pour enregistrer le panier avec `JSON.stringify()`.
+  - Sauvegarde automatique du panier après l'ajout d'un produit.
+  - Ajout de la fonction `removeFromCart(productId)` pour supprimer un produit du panier.
+  - Mise à jour du tableau `cart` et sauvegarde des modifications après une suppression.
+- Création de `scripts/utils/money.js` :
+  - Développement de la fonction `formatCurrency(priceCents)`.
+  - Conversion des prix exprimés en centimes vers un affichage en dollars avec deux décimales.
+  - Exportation de la fonction pour la réutiliser dans plusieurs fichiers JavaScript.
+- Modification de `scripts/amazon.js` :
+  - Importation de `formatCurrency()`.
+  - Remplacement du calcul des prix directement dans le HTML par l'appel à cette fonction utilitaire.
+
+
+### Sixième commit — Gestion des quantités et des options de livraison
+
+**Modifications apportées :**
+
+- Développement de la fonctionnalité de modification des quantités dans `scripts/checkout.js` :
+  - Ajout des boutons « Update » et « Save » pour modifier la quantité d'un produit directement depuis le panier.
+  - Utilisation de `addEventListener()` pour gérer les interactions avec ces boutons.
+  - Utilisation de `classList.add()` et `classList.remove()` pour basculer entre l'affichage et la modification de la quantité.
+  - Récupération de la nouvelle quantité à partir d'un champ `<input>`.
+  - Création et utilisation de la fonction `updateQuantity(productId, newQuantity)` dans `data/cart.js`.
+  - Mise à jour de la quantité affichée et du nombre total d'articles dans le panier.
+- Finalisation de la suppression des produits depuis la page de commande :
+  - Utilisation de `removeFromCart(productId)` pour supprimer un produit des données du panier.
+  - Suppression de son élément HTML avec `.remove()`.
+  - Actualisation du nombre total d'articles.
+- Création du fichier `data/deliveryOptions.js` :
+  - Définition d'un tableau `deliveryOptions` contenant trois options de livraison.
+  - Association de chaque option à un identifiant `id`, un délai `deliveryDays` et un prix `priceCents`.
+- Introduction de la bibliothèque externe `dayjs` :
+  - Importation de la bibliothèque depuis une URL.
+  - Utilisation de `dayjs().add()` pour calculer les dates de livraison.
+  - Utilisation de `.format()` pour afficher les dates dans un format lisible.
+- Création de la fonction `deliveryOptionsHTML(matchingProduct, cartItem)` :
+  - Génération dynamique des options de livraison pour chaque produit.
+  - Affichage des dates et des frais de livraison.
+  - Affichage de la mention « FREE » pour les livraisons gratuites.
+  - Utilisation de boutons radio regroupés par produit grâce à l'attribut `name`.
+  - Utilisation d'une condition ternaire pour appliquer l'attribut `checked` à l'option de livraison sélectionnée.
+- Association des produits du panier à leurs options de livraison :
+  - Récupération de `cartItem.deliveryOptionId`.
+  - Recherche de l'option correspondante dans `deliveryOptions`.
+  - Calcul et affichage de la date de livraison propre à chaque produit.
+
+---
+
+## Évolution du projet
+
+Le projet dispose désormais d'un catalogue de produits généré dynamiquement et d'un panier dont les données sont conservées grâce à `localStorage`.
+
+L'utilisateur peut ajouter des produits au panier, sélectionner leur quantité, modifier cette quantité depuis la page de commande et supprimer les articles qu'il ne souhaite plus conserver. Le nombre total d'articles est actualisé à la suite de ces opérations.
+
+La page de commande intègre également un système d'options de livraison générées dynamiquement. Chaque produit est associé à une option de livraison permettant de déterminer sa date de réception. Les dates sont calculées à l'aide de la bibliothèque `dayjs`, tandis que les frais de livraison sont affichés à partir des données définies dans `deliveryOptions.js`.
+
+Sur le plan technique, le projet mobilise désormais les modules JavaScript ES6, la manipulation dynamique du DOM, la gestion des événements, la persistance des données avec `localStorage`, les attributs HTML personnalisés `data-*`, les conditions ternaires et l'utilisation d'une bibliothèque externe.
+
+
 
 ## Source
 
