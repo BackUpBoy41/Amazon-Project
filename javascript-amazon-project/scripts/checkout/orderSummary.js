@@ -1,4 +1,4 @@
-import {cart, calculateCartQuantity, updateQuantity, updateDeliveryOption, removeFromCart} from "../../data/cart.js";
+import {cart, calculateCartQuantity, updateCartItemQuantity, updateDeliveryOption, removeFromCart} from "../../data/cart.js";
 import {products, getProduct} from "../../data/products.js";
 import {formatCurrency} from "../utils/money.js"; 
 import {hello} from " https://unpkg.com/supersimpledev@1.0.1/hello.esm.js";
@@ -29,7 +29,7 @@ export function renderOrderSummary(){
     const dateString = deliveryDate.format('dddd, MMMM D');
       
   cartSummaryHTML += `
-    <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
+    <div class="cart-item-container js-cart-item-container js-cart-item-container-${matchingProduct.id}">
       <div class="delivery-date">
         Delivery date: ${dateString}
       </div>
@@ -45,7 +45,7 @@ export function renderOrderSummary(){
           <div class="product-price">
             $${formatCurrency(matchingProduct.priceCents)}
           </div>
-          <div class="product-quantity">
+          <div class="product-quantity js-product-quantity-${matchingProduct.id}">
             <span class="quantity-label js-quantity-label-${matchingProduct.id}">
               ${cartItem.quantity}
             </span>
@@ -150,7 +150,7 @@ export function renderOrderSummary(){
         );
 
         const newQuantity = Number(quantityInput.value);
-        updateQuantity(productId, newQuantity);
+        updateCartItemQuantity(productId, newQuantity);
         console.log(newQuantity);
         document.querySelector(
           `.js-quantity-label-${productId}`

@@ -220,13 +220,44 @@ Introduction des attributs HTML data-* pour stocker des informations exploitable
 - Création de moneyTest.js afin de vérifier le fonctionnement de formatCurrency() à l'aide d'assertions simples.   
 - Découverte de Jasmine et préparation de son intégration pour automatiser les tests.
 
+### Neuvième commit — Programmation orientée objet et automatisation des tests
+
+**Modifications apportées :**
+
+- Refactorisation de data/products.js :
+  - Création de la classe Product et de son constructeur.
+  - Création de la classe Clothing, héritant de Product avec extends et super().
+  - Déplacement du formatage des prix et de la génération du chemin des images d'évaluation dans les méthodes getPrice() et getStartUrl().
+  - Redéfinition de extraInfoHTML() dans Clothing pour afficher un lien vers le guide des tailles.
+  - Utilisation de map() pour transformer les données du catalogue en instances de Product ou de Clothing.
+- Expérimentation d'une architecture orientée objet dans data/cart-oop.js :
+  - Création de la classe Cart, regroupant les données et les méthodes de gestion du panier.
+  - Utilisation de this pour accéder aux propriétés et méthodes d'une instance.
+  - Introduction de l'encapsulation avec la propriété privée #localStorageKey et la méthode privée #loadFromStorage().
+  - Paramétrage de la clé de stockage local par le constructeur.
+- Refactorisation du panier existant dans data/cart.js :
+  - Extraction et exportation de loadFromStorage() pour permettre la réinitialisation des données, notamment lors des tests.
+  - Limitation de l'accès à saveToStorage() au module.
+  - Renommage de updateQuantity() en updateCartItemQuantity().
+  - Réutilisation de calculateCartQuantity() dans scripts/amazon.js pour centraliser le calcul du nombre d'articles.
+- Intégration de Jasmine 5.1.1 et configuration de tests/tests.html pour exécuter les tests dans le navigateur.
+  - moneyTests.js : trois tests portant sur la conversion monétaire, la valeur nulle et l'arrondi.
+  - cartTests.js : deux tests portant sur l'ajout d'un produit existant et d'un nouveau produit au panier.
+  - orderSummaryTests.js : un test portant sur le rendu des articles et la quantité affichée.
+  - Utilisation de describe(), it() et expect() pour structurer les suites et leurs assertions.
+  - Utilisation de spyOn() et and.callFake() pour simuler les interactions avec localStorage.
+  - Vérification du nombre d'appels à localStorage.setItem() avec toHaveBeenCalledTimes().
+  - Ajout de classes HTML facilitant la sélection des éléments du panier lors des tests du DOM.
+
 **Évolution du projet :**
 
-La page de commande bénéficie désormais d'une architecture plus modulaire, avec une séparation des fonctions responsables de l'en-tête, du récapitulatif des produits et du récapitulatif financier. L'en-tête est généré dynamiquement et affiche la quantité d'articles présents dans le panier.
+Le projet aborde désormais la programmation orientée objet en JavaScript. Le catalogue repose sur des instances de classes, permettant de regrouper les données et les comportements des produits. L'héritage et le polymorphisme permettent de spécialiser certains produits, notamment les vêtements, sans introduire de condition spécifique dans le code de génération du catalogue.
 
-Le projet intègre également ses premiers tests unitaires, permettant de vérifier le fonctionnement de certaines fonctions indépendamment de l'interface utilisateur. L'introduction de Jasmine constitue la prochaine étape vers une automatisation plus structurée des tests.
+La gestion du panier fait également l'objet d'une expérimentation orientée objet, avec l'introduction des constructeurs, des méthodes d'instance et de l'encapsulation. Cette version reste en cours de développement : le panier procédural demeure celui utilisé par les principales fonctionnalités de l'application.
 
-Le récapitulatif financier conserve pour l'instant des montants statiques. La prochaine étape consistera à les calculer dynamiquement à partir des données du panier et des options de livraison.
+L'intégration de Jasmine marque le passage des assertions manuelles à des suites de tests automatisés. Six cas de test sont définis pour vérifier des fonctions utilitaires, la gestion des données du panier et le rendu de l'interface. La simulation du stockage local permet de contrôler les données utilisées lors des tests et de vérifier les interactions avec cette dépendance. La suite de tests reste à valider.
+
+Cette étape consolide les compétences en modularisation, en refactorisation, en programmation orientée objet et en tests automatisés, au-delà de la seule implémentation des fonctionnalités visibles de l'application.
 
 ## Source
 
