@@ -2,6 +2,8 @@ import {cart} from "../../data/cart.js";
 import { getProduct } from "../../data/products.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
 import {formatCurrency} from "../utils/money.js";
+import { clearCart } from '../../data/cart.js';
+import { addOrder } from '../../data/orderStorage.js';
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
@@ -26,7 +28,7 @@ export function renderPaymentSummary() {
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (3):</div>
+            <div>Items (${cart.reduce((sum, item) => sum + item.quantity, 0)}):</div>
             <div class="payment-summary-money">$${formatCurrency(productPriceCents)}</div>
           </div>
 
@@ -53,7 +55,18 @@ export function renderPaymentSummary() {
           <button class="place-order-button button-primary">
             Place your order
           </button>
+          
   `;
   document.querySelector('.js-payment-summary').innerHTML = paymentSummaryHTML;
+  
+  document.querySelector('.place-order-button')
+  .addEventListener('click', () => {
 
+    if (cart.length === 0) return;
+
+    addOrder(cart, totalCents);
+    clearCart();
+
+    window.location.href = 'orders.html';
+  });
 };
