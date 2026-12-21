@@ -14,6 +14,8 @@ La chaîne propose également des tutoriels consacrés à React dans d'autres vi
 
 l'évolution du projet peut-être trackés à travers l'évolution progressive du README à chaque commit. 
 
+adresse du site : https://amazon-project-javascript-vanilla.vercel.app/amazon.html
+
 ---
 
 ## Préambule — Connaissances préalables au projet Amazon
