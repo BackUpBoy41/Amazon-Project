@@ -249,15 +249,69 @@ Introduction des attributs HTML data-* pour stocker des informations exploitable
   - Vérification du nombre d'appels à localStorage.setItem() avec toHaveBeenCalledTimes().
   - Ajout de classes HTML facilitant la sélection des éléments du panier lors des tests du DOM.
 
+  ### Dixième commit — Programmation asynchrone et finalisation du parcours utilisateur
+
+**Modifications apportées :**
+
+- Introduction des requêtes HTTP vers une API externe :
+  - Utilisation de XMLHttpRequest.
+  - Utilisation de Fetch et des Promises.
+  - Utilisation de async/await pour coordonner le chargement des données.
+  - Génération du catalogue après récupération des produits.
+
+- Finalisation du processus de commande :
+  - Création du module data/orderStorage.js.
+  - Transformation du contenu du panier en commande.
+  - Génération d'un identifiant unique avec crypto.randomUUID().
+  - Conservation des informations relatives aux produits,
+    aux quantités, au montant et aux dates de livraison.
+  - Persistance des commandes dans le localStorage.
+  - Réinitialisation du panier après validation.
+
+- Développement de scripts/orders.js :
+  - Récupération des commandes enregistrées.
+  - Génération dynamique de leur affichage.
+  - Réutilisation des templates HTML existants.
+
 **Évolution du projet :**
 
-Le projet aborde désormais la programmation orientée objet en JavaScript. Le catalogue repose sur des instances de classes, permettant de regrouper les données et les comportements des produits. L'héritage et le polymorphisme permettent de spécialiser certains produits, notamment les vêtements, sans introduire de condition spécifique dans le code de génération du catalogue.
+Cette dernière étape introduit la communication avec une API
+externe et la programmation asynchrone. Elle permet également
+de finaliser le parcours utilisateur entre le catalogue,
+le panier et l'historique des commandes.
 
-La gestion du panier fait également l'objet d'une expérimentation orientée objet, avec l'introduction des constructeurs, des méthodes d'instance et de l'encapsulation. Cette version reste en cours de développement : le panier procédural demeure celui utilisé par les principales fonctionnalités de l'application.
+## État final du projet
 
-L'intégration de Jasmine marque le passage des assertions manuelles à des suites de tests automatisés. Six cas de test sont définis pour vérifier des fonctions utilitaires, la gestion des données du panier et le rendu de l'interface. La simulation du stockage local permet de contrôler les données utilisées lors des tests et de vérifier les interactions avec cette dépendance. La suite de tests reste à valider.
+Le projet constitue une démonstration fonctionnelle des
+principales mécaniques d'une application e-commerce en
+JavaScript Vanilla :
 
-Cette étape consolide les compétences en modularisation, en refactorisation, en programmation orientée objet et en tests automatisés, au-delà de la seule implémentation des fonctionnalités visibles de l'application.
+- Chargement dynamique d'un catalogue de produits.
+- Gestion du panier et des quantités.
+- Sélection des options de livraison.
+- Calcul des frais et du montant total.
+- Simulation de la validation des commandes.
+- Persistance locale du panier et des commandes.
+
+## Lancement du projet
+
+Ouvrir javascript-amazon-project/amazon.html à l'aide
+d'un serveur HTTP local, par exemple Live Server.
+
+## Limites de la démonstration
+
+Le catalogue dépend d'une API pédagogique externe fournie
+par SuperSimpleDev. Son temps de réponse peut occasionner
+un délai de chargement de plusieurs secondes. 
+
+Les commandes sont simulées et conservées dans le navigateur.
+Aucun paiement réel ni suivi logistique n'est effectué.
+
+La barre de recherche et le bouton « Buy it again » de la page
+des commandes ne sont pas fonctionnels.
+
+Les tests présents sont à titre de découverte et ne constituent
+pas une véritable couverture de tests.
 
 ## Source
 
